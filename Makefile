@@ -34,10 +34,8 @@ run_breathing:
 # 	uv run python ./src/plot_compare_frames.py --config_toml $(CONFIG) --frame1 3.7 --frame2 3.75
 
 # ============================================================
-# Revision experiments (Major Revision 対応, 2026)
+# Additional experiments (diagnostics and xi-sweep)
 # ============================================================
-# 実験 A/B/E: 5 ケース全てで診断シミュレーションを実行（質量誤差・非負性・適応 dt）
-# 実験 C/D: xi sweep シミュレーション実行 + 速度・振幅計算
 
 revision_diagnostics_traveling_slow:
 	uv run python ./src/simulate_diagnostics.py --config_toml ./configs/traveling_slow.toml
