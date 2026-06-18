@@ -11,10 +11,14 @@ make install
 To reproduce all experiments reported in the paper, run:
 
 ```bash
-make run_all
+make -jN run_all
 ```
 
-To run individual experiments separately, use the corresponding `make run_***` target. For example:
+where `N` is the number of CPU cores available (`nproc` to check).
+The five cases are independent and run in parallel; using `N=5` on a
+machine with at least 5 cores gives the best wall-clock time.
+
+To run individual cases separately:
 
 ```bash
 make run_traveling_slow
@@ -33,10 +37,15 @@ All outputs are saved under `experiments/`.
 ### Running all revision experiments
 
 ```bash
-make revision_all
+make -jN revision_all
 ```
 
-This runs (in order):
+where `N` is the number of CPU cores (`nproc` to check).
+Simulations within each batch (diagnostic runs and xi-sweep runs) are
+independent and run in parallel; the plot steps run after all simulations
+in each batch complete.
+
+This runs in order:
 1. Diagnostic simulations for all 5 original cases (experiments A, B, E)
 2. xi-sweep simulations (experiments C, D)
 3. All plots
