@@ -1,7 +1,7 @@
 """
-実験 C/D: xi に対するパルス速度 c および振幅 h_peak のプロット．
-compute_speed_amplitude.py で生成した CSV を読み込み，
-速度と振幅を左右 2 軸で 1 枚に重ね描きする．
+Plot traveling pulse speed and amplitude versus xi on a dual-axis figure.
+
+Reads speed_vs_xi.csv and amplitude_vs_xi.csv produced by compute_speed_amplitude.py.
 
 Usage:
     uv run python ./src/plot_revision_CD_speed_amplitude.py
@@ -78,7 +78,7 @@ def main() -> None:
     save_path = out_dir / "speed_amplitude_vs_xi.png"
     fig.savefig(save_path, dpi=DPI, bbox_inches="tight")
     plt.close(fig)
-    print(f"保存完了: {save_path}")
+    print(f"saved: {save_path}")
 
 
 if __name__ == "__main__":

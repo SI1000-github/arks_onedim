@@ -1,9 +1,8 @@
 """
-実験 B: u の最小値の時間履歴プロット．
-終了時間ごとに 3 パネルに分けて描画する:
-  パネル 1 (t ≤ 10)  : Traveling slow / fast
-  パネル 2 (t ≤ 50)  : Breathing
-  パネル 3 (t ≤ 500) : Bouncing 2-pulses / 4-pulses
+Plot the minimum cell value of u over time for all five cases.
+
+Three panels grouped by end time (t<=10, t<=50, t<=500).
+Reads diagnostics/min_u.csv produced by simulate_diagnostics.py.
 
 Usage:
     uv run python ./src/plot_revision_B_min_u.py
@@ -15,8 +14,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-# ケースを終了時間ごとにグループ化
-# (exp_name, label, linestyle, marker)
+# (exp_name, label, linestyle, marker) grouped by end time
 CASE_GROUPS = [
     [
         ("traveling_slow", "Traveling slow",  "-",  "o"),
@@ -71,7 +69,7 @@ def main() -> None:
     save_path = out_dir / "min_u_all_cases.png"
     fig.savefig(save_path, dpi=DPI, bbox_inches="tight")
     plt.close(fig)
-    print(f"保存完了: {save_path}")
+    print(f"saved: {save_path}")
 
 
 if __name__ == "__main__":

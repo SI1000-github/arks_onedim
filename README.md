@@ -81,36 +81,6 @@ make revision_exp_E
 Output: `experiments/<case>/diagnostics/tau_history.csv` (per case),
 `experiments/revision_plots/tau_history_all_cases.png`
 
-### Figure captions (draft)
-
-**Figure (Exp A).** Mass conservation error
-$|\sum_i u_i^n - \sum_i u_i^0|$ as a function of time for all five cases
-(semi-log scale).
-The error remains at machine-precision level ($\sim 10^{-13}$--$10^{-15}$),
-confirming that the conservative scheme preserves the discrete mass to
-floating-point accuracy throughout the entire simulation.
-
-**Figure (Exp B).** Time history of $\min_i u_i^n$ for all five cases.
-The discrete solution remains strictly non-negative under the adaptive
-time-step condition (16), as expected from the theoretical analysis.
-
-**Figure (Exp C/D).** Traveling pulse speed $c$ (left axis, circles) and
-time-averaged peak amplitude $h_\mathrm{peak}$ (right axis, squares) as
-functions of the repulsion coefficient $\xi$.
-Each speed value is obtained by linear regression of the peak position in
-$t \in [3.0, 5.0]$ with error bars indicating the standard error of the slope.
-Parameters: $\chi = 4.0$, $d_w = 0.01$, $L = 1.0$, $U = 50.0$; other
-parameters as in Table 1.
-Speed increases monotonically with $\xi$, while amplitude decreases.
-
-**Figure (Exp E).** Time history of the adaptive time step $\tau_{n+1}$
-(semi-log scale) for all five cases.
-The dashed horizontal line marks the base step $\tau = 10^{-5}$.
-During the initial quiescent phase $\tau_{n+1} \approx \tau$; once the
-pulse sharpens and $\|b^n\|_\infty$ grows, the adaptive bound in (16)
-becomes active and $\tau_{n+1}$ falls below the base value,
-demonstrating the effectiveness of the adaptive control.
-
 ## Citation
 
 If you use this code in your research, please cite the following paper:

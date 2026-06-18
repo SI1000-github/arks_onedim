@@ -1,7 +1,9 @@
 """
-実験 A (質量保存誤差), B (min u), E (適応タイムステップ履歴) 用の診断シミュレーション．
-main.py と同一の ARKS スキームを走らせながら，各プロット保存タイミングで
-質量誤差・最小値・タイムステップを記録して CSV に出力する．
+Diagnostic simulation for the ARKS scheme.
+
+Runs the same time-stepping scheme as main.py and records mass conservation
+error, minimum cell value, and adaptive time step at each plot interval.
+Results are written to CSV files under experiments/<exp_name>/diagnostics/.
 
 Usage:
     uv run python ./src/simulate_diagnostics.py --config_toml ./configs/traveling_slow.toml
@@ -67,10 +69,7 @@ def simulate_with_diagnostics(
     model: ModelParams,
     num: NumericalParams,
 ) -> dict:
-    """
-    main.py の simulate_arks_1d_periodic と同一スキームで走らせ，
-    各 plot_time 間隔で診断量を記録して返す．
-    """
+    """Run the ARKS scheme and record diagnostic quantities at each plot interval."""
     dx = num.dx
     L = model.L
     N = int(round(L / dx))
@@ -79,7 +78,7 @@ def simulate_with_diagnostics(
     vbar = ubar * model.al / model.be
     wbar = ubar * model.ga / model.de
 
-    # 基準タイムステップ（論文式 (16) の τ）
+    # base time step (upper bound for adaptive stepping)
     tau = num.eps * min(dx * dx / (2.0 * model.av), dx * dx / (2.0 * model.aw))
     tau = min(tau, num.dt_atleast)
 
@@ -97,7 +96,7 @@ def simulate_with_diagnostics(
     u = u / mass * ubar
     apply_periodic_extension_u(u)
 
-    # 初期質量の合計（dx なし）: 実験 A の基準値
+    # sum of initial cell values (without dx factor); used as mass reference
     initial_mass_sum = float(np.sum(u[1:N + 1]))
 
     tlist = [0.0]
@@ -127,7 +126,7 @@ def simulate_with_diagnostics(
         b_minus = np.maximum(0.0, -b)
         b_infty = float(np.max(np.abs(b)))
 
-        # 論文式 (16): τ_{n+1} = min{τ, ε h² / (2 a_u + h ‖b^n‖_∞)}
+        # adaptive time step: dt = min(tau, eps * dx^2 / (2*au + dx * b_infty))
         adaptive_bound = num.eps * dx * dx / (2.0 * model.au + dx * b_infty)
         dt = min(tau, adaptive_bound)
         lam = dt / (dx * dx)
@@ -187,7 +186,7 @@ def simulate_with_diagnostics(
                 )
 
             if max_error <= num.stop_error:
-                print(f"  収束: t = {now_time:.6f}, max_error = {max_error:.3e}")
+                print(f"  converged: t = {now_time:.6f}, max_error = {max_error:.3e}")
                 break
 
         u = u_p
@@ -240,13 +239,13 @@ def main() -> None:
     args = parser.parse_args()
 
     exp_name, model, numerical = load_config(args.config_toml)
-    print(f"診断シミュレーション開始: {exp_name}")
+    print(f"starting diagnostics: {exp_name}")
 
     diag = simulate_with_diagnostics(model, numerical)
 
     out_dir = Path("./experiments") / exp_name / "diagnostics"
     save_diagnostics(diag, out_dir)
-    print(f"保存完了: {out_dir}")
+    print(f"saved: {out_dir}")
 
 
 if __name__ == "__main__":

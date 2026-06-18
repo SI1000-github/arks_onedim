@@ -1,10 +1,9 @@
 """
-実験 E: 適応タイムステップ τ_{n+1} の時間履歴プロット．
-終了時間ごとに 3 パネルに分けて描画する:
-  パネル 1 (t ≤ 10)  : Traveling slow / fast
-  パネル 2 (t ≤ 50)  : Breathing
-  パネル 3 (t ≤ 500) : Bouncing 2-pulses / 4-pulses
-各パネルに基準タイムステップ τ = 1e-5 の水平線を描く．
+Plot the adaptive time step history for all five cases (semi-log scale).
+
+Three panels grouped by end time (t<=10, t<=50, t<=500).
+A horizontal reference line marks the base time step dt_atleast.
+Reads diagnostics/tau_history.csv produced by simulate_diagnostics.py.
 
 Usage:
     uv run python ./src/plot_revision_E_tau_history.py
@@ -16,8 +15,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-# ケースを終了時間ごとにグループ化
-# (exp_name, label, linestyle, marker)
+# (exp_name, label, linestyle, marker) grouped by end time
 CASE_GROUPS = [
     [
         ("traveling_slow", "Traveling slow",  "-",  "o"),
@@ -32,8 +30,7 @@ CASE_GROUPS = [
     ],
 ]
 
-# 論文パラメータ: dt_atleast = 1e-5
-BASE_TAU = 1.0e-5
+BASE_TAU = 1.0e-5  # dt_atleast used in all configs
 
 FIGSIZE = (15, 5)
 DPI = 400
@@ -76,7 +73,7 @@ def main() -> None:
     save_path = out_dir / "tau_history_all_cases.png"
     fig.savefig(save_path, dpi=DPI, bbox_inches="tight")
     plt.close(fig)
-    print(f"保存完了: {save_path}")
+    print(f"saved: {save_path}")
 
 
 if __name__ == "__main__":
