@@ -3,12 +3,7 @@ install:
 	uv venv
 	uv pip sync requirements.txt
 
-run_all:
-	make run_traveling_slow
-	make run_traveling_fast
-	make run_bouncing_2pulse
-	make run_bouncing_4pulse
-	make run_breathing
+run_all: run_traveling_slow run_traveling_fast run_bouncing_2pulse run_bouncing_4pulse run_breathing
 
 run_traveling_slow:
 	uv run python ./src/main.py --config_toml ./configs/traveling_slow.toml
@@ -59,12 +54,7 @@ revision_diagnostics_bouncing_4pulse:
 revision_diagnostics_breathing:
 	uv run python ./src/simulate_diagnostics.py --config_toml ./configs/breathing.toml
 
-revision_diagnostics:
-	make revision_diagnostics_traveling_slow
-	make revision_diagnostics_traveling_fast
-	make revision_diagnostics_bouncing_2pulse
-	make revision_diagnostics_bouncing_4pulse
-	make revision_diagnostics_breathing
+revision_diagnostics: revision_diagnostics_traveling_slow revision_diagnostics_traveling_fast revision_diagnostics_bouncing_2pulse revision_diagnostics_bouncing_4pulse revision_diagnostics_breathing
 
 revision_exp_A:
 	make revision_diagnostics
@@ -93,12 +83,7 @@ revision_xi_sweep_xi200:
 revision_xi_sweep_xi250:
 	uv run python ./src/main.py --config_toml ./configs/xi_sweep_xi250.toml
 
-revision_xi_sims:
-	make revision_xi_sweep_xi050
-	make revision_xi_sweep_xi100
-	make revision_xi_sweep_xi150
-	make revision_xi_sweep_xi200
-	make revision_xi_sweep_xi250
+revision_xi_sims: revision_xi_sweep_xi050 revision_xi_sweep_xi100 revision_xi_sweep_xi150 revision_xi_sweep_xi200 revision_xi_sweep_xi250
 
 revision_exp_C_D:
 	make revision_xi_sims
