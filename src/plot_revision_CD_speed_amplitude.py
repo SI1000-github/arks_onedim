@@ -44,18 +44,19 @@ def main() -> None:
     ax1.errorbar(
         xi, c, yerr=c_err,
         color=color_speed,
-        marker="o", markersize=6,
+        marker="o", markersize=7,
         linewidth=1.5,
+        linestyle="-",
         capsize=4,
         label="Speed $c$",
     )
     ax2.errorbar(
         xi, h_peak, yerr=h_peak_std,
         color=color_amp,
-        marker="s", markersize=6,
+        marker="s", markersize=7,
         linewidth=1.5,
-        capsize=4,
         linestyle="--",
+        capsize=4,
         label=r"Amplitude $h_\mathrm{peak}$",
     )
 

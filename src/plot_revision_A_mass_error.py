@@ -14,11 +14,20 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 CASES = [
-    ("traveling_slow", "Traveling slow"),
-    ("traveling_fast", "Traveling fast"),
+    ("traveling_slow",  "Traveling slow"),
+    ("traveling_fast",  "Traveling fast"),
     ("bouncing_2pulse", "Bouncing 2-pulses"),
     ("bouncing_4pulse", "Bouncing 4-pulses"),
-    ("breathing", "Breathing"),
+    ("breathing",       "Breathing"),
+]
+
+# 線種とマーカーを組み合わせてモノクロでも判別できるようにする
+CASE_STYLES = [
+    ("-",                  "o"),
+    ("--",                 "s"),
+    ("-.",                 "^"),
+    (":",                  "v"),
+    ((0, (3, 1, 1, 1, 1, 1)), "D"),
 ]
 
 FIGSIZE = (10, 5)
@@ -35,7 +44,7 @@ def main() -> None:
 
     fig, ax = plt.subplots(figsize=FIGSIZE)
 
-    for exp_name, label in CASES:
+    for (exp_name, label), (ls, marker) in zip(CASES, CASE_STYLES):
         csv_path = Path("./experiments") / exp_name / "diagnostics" / "mass_error.csv"
         data = np.loadtxt(csv_path, delimiter=",", skiprows=1)
         t = data[:, 0]
@@ -43,7 +52,12 @@ def main() -> None:
 
         # ゼロをプロット可能な最小値に置換（semilog 用）
         mass_error_plot = np.where(mass_error > 0.0, mass_error, np.nan)
-        ax.semilogy(t, mass_error_plot, label=label, linewidth=1.2)
+        markevery = max(1, len(t) // 15)
+        ax.semilogy(
+            t, mass_error_plot,
+            label=label, linestyle=ls, marker=marker,
+            markevery=markevery, markersize=5, linewidth=1.2,
+        )
 
     ax.set_xlabel("$t$", fontsize=LABEL_FONTSIZE)
     ax.set_ylabel(r"$|\sum_i u_i^n - \sum_i u_i^0|$", fontsize=LABEL_FONTSIZE)

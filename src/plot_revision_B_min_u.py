@@ -14,11 +14,20 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 CASES = [
-    ("traveling_slow", "Traveling slow"),
-    ("traveling_fast", "Traveling fast"),
+    ("traveling_slow",  "Traveling slow"),
+    ("traveling_fast",  "Traveling fast"),
     ("bouncing_2pulse", "Bouncing 2-pulses"),
     ("bouncing_4pulse", "Bouncing 4-pulses"),
-    ("breathing", "Breathing"),
+    ("breathing",       "Breathing"),
+]
+
+# 線種とマーカーを組み合わせてモノクロでも判別できるようにする
+CASE_STYLES = [
+    ("-",                  "o"),
+    ("--",                 "s"),
+    ("-.",                 "^"),
+    (":",                  "v"),
+    ((0, (3, 1, 1, 1, 1, 1)), "D"),
 ]
 
 FIGSIZE = (10, 5)
@@ -35,12 +44,17 @@ def main() -> None:
 
     fig, ax = plt.subplots(figsize=FIGSIZE)
 
-    for exp_name, label in CASES:
+    for (exp_name, label), (ls, marker) in zip(CASES, CASE_STYLES):
         csv_path = Path("./experiments") / exp_name / "diagnostics" / "min_u.csv"
         data = np.loadtxt(csv_path, delimiter=",", skiprows=1)
         t = data[:, 0]
         min_u = data[:, 1]
-        ax.plot(t, min_u, label=label, linewidth=1.2)
+        markevery = max(1, len(t) // 15)
+        ax.plot(
+            t, min_u,
+            label=label, linestyle=ls, marker=marker,
+            markevery=markevery, markersize=5, linewidth=1.2,
+        )
 
     ax.axhline(0.0, color="black", linestyle="--", linewidth=0.8, alpha=0.6)
     ax.set_xlabel("$t$", fontsize=LABEL_FONTSIZE)
