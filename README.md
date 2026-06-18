@@ -28,29 +28,21 @@ make run_bouncing_4pulse
 make run_breathing
 ```
 
-## Revision experiments (Major Revision, 2026)
+## Additional experiments
 
-The following experiments were added in response to the Major Revision of the TMBMC submission
-(Reviewer 2 Major comments 5, 6, 7 and Reviewer 3 (2)).
+The following experiments provide quantitative analysis supplementing the paper.
 All outputs are saved under `experiments/`.
 
-### Running all revision experiments
+### Running all additional experiments
 
 ```bash
 make -jN revision_all
 ```
 
 where `N` is the number of CPU cores (`nproc` to check).
-Simulations within each batch (diagnostic runs and xi-sweep runs) are
-independent and run in parallel; the plot steps run after all simulations
-in each batch complete.
+Simulations within each batch run in parallel; plots follow after each batch completes.
 
-This runs in order:
-1. Diagnostic simulations for all 5 original cases (experiments A, B, E)
-2. xi-sweep simulations (experiments C, D)
-3. All plots
-
-### Running individual revision experiments
+### Running individual experiments
 
 **Experiment A — Mass conservation error:**
 
