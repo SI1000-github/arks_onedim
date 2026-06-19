@@ -1,0 +1,24 @@
+exp_name = "xi_sweep_xi100"
+
+[model]
+au = 1.0
+av = 0.1
+aw = 0.01
+al = 1.0
+be = 16.0
+ga = 1.0
+de = 1.0
+chi = 4.0
+xi = 1.0
+L = 1.0
+u0_total_mass = 50.0
+
+[numerical]
+dx = 0.0025
+dt_atleast = 1.0e-5
+end_time = 5.5
+plot_time = 1.0e-3
+stop_error = 1.0e-7
+eps = 0.9
+pert = 0.1
+rng_seed = 0

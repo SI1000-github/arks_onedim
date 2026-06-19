@@ -28,6 +28,10 @@ WIDTH_RATIOS = [4.5, 1.8]
 CMAP = "viridis"
 IMSHOW_INTERPOLATION = "bicubic"
 
+# Values below this threshold are clamped before taking log10 (avoids log(0)).
+LOG_FLOOR = 1.0e-15
+
+
 def load_result(out_dir: str | Path) -> tuple[dict, dict]:
     out_dir = Path(out_dir)
 
@@ -59,14 +63,14 @@ def parse_t_range(value: str) -> tuple[float, float]:
 
 def make_save_name(with_info: bool, t_range: tuple[float, float] | None) -> str:
     if t_range is None:
-        return "spatial_temporal_u_with_info.png" if with_info else "spatial_temporal_u.png"
+        return "spatial_temporal_log10u_with_info.png" if with_info else "spatial_temporal_log10u.png"
 
     t0, t1 = t_range
     suffix = f"_t_{t0:g}_{t1:g}"
     return (
-        f"spatial_temporal_u_with_info{suffix}.png"
+        f"spatial_temporal_log10u_with_info{suffix}.png"
         if with_info
-        else f"spatial_temporal_u{suffix}.png"
+        else f"spatial_temporal_log10u{suffix}.png"
     )
 
 
@@ -94,7 +98,7 @@ def plot_spatial_temporal(
         t_plot = tlist[mask]
         u_plot_sel = u_plot[mask]
 
-    heatmap = u_plot_sel.T
+    heatmap = np.log10(np.maximum(u_plot_sel.T, LOG_FLOOR))
 
     if with_info:
         fig = plt.figure(figsize=FIGSIZE_WITH_INFO)
@@ -114,13 +118,13 @@ def plot_spatial_temporal(
         cmap=CMAP,
     )
 
-    ax.set_xlabel("t", fontsize=LABEL_FONTSIZE)
-    ax.set_ylabel("x", fontsize=LABEL_FONTSIZE)
-    ax.set_title("u(x, t)", fontsize=TITLE_FONTSIZE)
+    ax.set_xlabel("$t$", fontsize=LABEL_FONTSIZE)
+    ax.set_ylabel("$x$", fontsize=LABEL_FONTSIZE)
+    ax.set_title(r"$\log_{10} u(x, t)$", fontsize=TITLE_FONTSIZE)
     ax.tick_params(axis="both", labelsize=TICK_FONTSIZE)
 
     cbar = fig.colorbar(im, ax=ax)
-    cbar.set_label("u", fontsize=CBAR_LABEL_FONTSIZE)
+    cbar.set_label(r"$\log_{10} u$", fontsize=CBAR_LABEL_FONTSIZE)
     cbar.ax.tick_params(labelsize=CBAR_TICK_FONTSIZE)
 
     if with_info and info_ax is not None:
@@ -152,13 +156,13 @@ def main() -> None:
     parser.add_argument(
         "--with_info",
         action="store_true",
-        help="指定すると右側に meta.json の description_strings を表示する",
+        help="show description_strings from meta.json on the right panel",
     )
     parser.add_argument(
         "--t_range",
         type=str,
         default=None,
-        help='例: "[10.0, 20.0]" または "10.0,20.0"',
+        help='time range to display, e.g. "[10.0, 20.0]" or "10.0,20.0"',
     )
     args = parser.parse_args()
 
