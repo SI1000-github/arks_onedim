@@ -12,6 +12,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.lines import Line2D
 
 FIGSIZE = (8, 4)
 DPI = 400
@@ -70,15 +71,13 @@ def main() -> None:
     ax2.tick_params(axis="y", labelsize=TICK_FONTSIZE, labelcolor=color_amp)
     ax1.grid(True, linestyle="--", linewidth=0.5, alpha=0.7)
 
-    lines1, labels1 = ax1.get_legend_handles_labels()
-    lines2, labels2 = ax2.get_legend_handles_labels()
-    ax1.legend(
-        lines1 + lines2, labels1 + labels2,
-        fontsize=LEGEND_FONTSIZE,
-        ncol=2,
-        loc="upper center",
-        bbox_to_anchor=(0.5, -0.18),
-    )
+    legend_handles = [
+        Line2D([0], [0], color=color_speed, marker="o", markersize=7,
+               linewidth=1.5, linestyle="-", label="Speed $c$"),
+        Line2D([0], [0], color=color_amp, marker="s", markersize=7,
+               linewidth=1.5, linestyle="--", label=r"Amplitude $h_\mathrm{peak}$"),
+    ]
+    ax1.legend(handles=legend_handles, fontsize=LEGEND_FONTSIZE, loc="center right")
 
     fig.tight_layout()
     save_path = out_dir / "speed_amplitude_vs_xi.png"
