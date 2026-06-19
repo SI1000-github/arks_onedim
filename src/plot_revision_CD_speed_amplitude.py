@@ -13,7 +13,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-FIGSIZE = (8, 5)
+FIGSIZE = (8, 4)
 DPI = 400
 LABEL_FONTSIZE = 20
 TITLE_FONTSIZE = 20
@@ -72,7 +72,13 @@ def main() -> None:
 
     lines1, labels1 = ax1.get_legend_handles_labels()
     lines2, labels2 = ax2.get_legend_handles_labels()
-    ax1.legend(lines1 + lines2, labels1 + labels2, fontsize=LEGEND_FONTSIZE, loc="upper left")
+    ax1.legend(
+        lines1 + lines2, labels1 + labels2,
+        fontsize=LEGEND_FONTSIZE,
+        ncol=2,
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.18),
+    )
 
     fig.tight_layout()
     save_path = out_dir / "speed_amplitude_vs_xi.png"
