@@ -46,7 +46,8 @@ def main() -> None:
 
     fig, axes = plt.subplots(1, 3, figsize=FIGSIZE, sharey=True)
 
-    for ax, group in zip(axes, CASE_GROUPS):
+    legend_locs = ["upper right", "upper right", "upper right"]
+    for ax, group, loc in zip(axes, CASE_GROUPS, legend_locs):
         for exp_name, label, ls, marker in group:
             csv_path = Path("./experiments") / exp_name / "diagnostics" / "tau_history.csv"
             data = np.loadtxt(csv_path, delimiter=",", skiprows=1)
@@ -63,7 +64,7 @@ def main() -> None:
                    label=r"Base $\tau$")
         ax.set_xlabel("$t$", fontsize=LABEL_FONTSIZE)
         ax.tick_params(axis="both", labelsize=TICK_FONTSIZE)
-        ax.legend(fontsize=LEGEND_FONTSIZE)
+        ax.legend(fontsize=LEGEND_FONTSIZE, loc=loc)
         ax.grid(True, which="both", linestyle="--", linewidth=0.5, alpha=0.7)
 
     axes[0].set_ylabel(r"$\tau_{n+1}$", fontsize=LABEL_FONTSIZE)

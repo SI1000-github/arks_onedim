@@ -50,17 +50,16 @@ def main() -> None:
             t = data[:, 0]
             min_u = data[:, 1]
             markevery = max(1, len(t) // 15)
-            ax.plot(
+            ax.semilogy(
                 t, min_u,
                 label=label, linestyle=ls, marker=marker,
                 markevery=markevery, markersize=5, linewidth=1.2,
             )
 
-        ax.axhline(0.0, color="black", linestyle="--", linewidth=0.8, alpha=0.6)
         ax.set_xlabel("$t$", fontsize=LABEL_FONTSIZE)
         ax.tick_params(axis="both", labelsize=TICK_FONTSIZE)
         ax.legend(fontsize=LEGEND_FONTSIZE)
-        ax.grid(True, linestyle="--", linewidth=0.5, alpha=0.7)
+        ax.grid(True, which="both", linestyle="--", linewidth=0.5, alpha=0.7)
 
     axes[0].set_ylabel(r"$\min_i\, u_i^n$", fontsize=LABEL_FONTSIZE)
     fig.suptitle("Non-negativity of $u$", fontsize=TITLE_FONTSIZE)
