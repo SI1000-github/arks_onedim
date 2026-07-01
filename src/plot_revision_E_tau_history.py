@@ -32,12 +32,12 @@ CASE_GROUPS = [
 
 BASE_TAU = 1.0e-5  # dt_atleast used in all configs
 
-FIGSIZE = (15, 4)
+FIGSIZE = (15, 6)
 DPI = 400
-LABEL_FONTSIZE = 20
-TITLE_FONTSIZE = 20
-TICK_FONTSIZE = 20
-LEGEND_FONTSIZE = 16
+LABEL_FONTSIZE = 25
+TITLE_FONTSIZE = 25
+TICK_FONTSIZE = 25
+LEGEND_FONTSIZE = 21
 
 
 def main() -> None:
@@ -68,6 +68,7 @@ def main() -> None:
         ax.grid(True, which="both", linestyle="--", linewidth=0.5, alpha=0.7)
 
     axes[0].set_ylabel(r"$\tau_{n+1}$", fontsize=LABEL_FONTSIZE)
+    axes[0].set_ylim([7e-7, 1.5e-5])
     fig.suptitle("Adaptive time step history", fontsize=TITLE_FONTSIZE)
 
     fig.tight_layout()

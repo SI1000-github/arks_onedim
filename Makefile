@@ -54,16 +54,13 @@ revision_diagnostics_breathing:
 
 revision_diagnostics: revision_diagnostics_traveling_slow revision_diagnostics_traveling_fast revision_diagnostics_bouncing_2pulse revision_diagnostics_bouncing_4pulse revision_diagnostics_breathing
 
-revision_exp_A:
-	make revision_diagnostics
+revision_exp_A: revision_diagnostics
 	uv run python ./src/plot_revision_A_mass_error.py
 
-revision_exp_B:
-	make revision_diagnostics
+revision_exp_B: revision_diagnostics
 	uv run python ./src/plot_revision_B_min_u.py
 
-revision_exp_E:
-	make revision_diagnostics
+revision_exp_E: revision_diagnostics
 	uv run python ./src/plot_revision_E_tau_history.py
 
 revision_xi_sweep_xi050:
@@ -83,14 +80,13 @@ revision_xi_sweep_xi250:
 
 revision_xi_sims: revision_xi_sweep_xi050 revision_xi_sweep_xi100 revision_xi_sweep_xi150 revision_xi_sweep_xi200 revision_xi_sweep_xi250
 
-revision_exp_C_D:
-	make revision_xi_sims
+revision_exp_C_D: revision_xi_sims
 	uv run python ./src/compute_speed_amplitude.py
 	uv run python ./src/plot_revision_CD_speed_amplitude.py
 
-revision_all:
-	make revision_diagnostics
+revision_all: revision_diagnostics revision_xi_sims
 	uv run python ./src/plot_revision_A_mass_error.py
 	uv run python ./src/plot_revision_B_min_u.py
 	uv run python ./src/plot_revision_E_tau_history.py
-	make revision_exp_C_D
+	uv run python ./src/compute_speed_amplitude.py
+	uv run python ./src/plot_revision_CD_speed_amplitude.py
